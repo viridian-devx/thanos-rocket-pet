@@ -4,7 +4,10 @@ import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import { invoke } from "@tauri-apps/api/core";
 import { PET_ASSETS, type CharacterId } from "./config/petAssets";
 import { PET_DIALOGUES, pickRandom } from "./config/petDialogues";
-import { PetCharacter } from "./components/PetCharacter";
+import {
+  clearExternalAssetCache,
+  PetCharacter,
+} from "./components/PetCharacter";
 import { SpeechBubble } from "./components/SpeechBubble";
 import { ContextMenu } from "./components/ContextMenu";
 import { ConfirmDestroyDialog } from "./components/ConfirmDestroyDialog";
@@ -486,7 +489,7 @@ export function App() {
 
       {/* 双人舞台：严格呈现 8ft 灭霸 vs 3ft 小浣熊的显著体型差距（约 2.35 : 1） */}
       <div
-        className="relative h-full w-full flex items-end justify-end pr-8 pb-5 origin-bottom-right"
+        className="relative h-full w-full flex items-end justify-end pr-8 pb-6 origin-bottom-right"
         style={{ transform: `scale(${scale})` }}
       >
         {/* 灭霸区域（左侧高大威武 Titan：232px 高！） */}
@@ -594,7 +597,10 @@ export function App() {
         onOpenFolder={(kind) => {
           if (isTauriEnv()) void invoke("open_local_folder", { kind });
         }}
-        onReloadAssets={() => setReloadNonce((n) => n + 1)}
+        onReloadAssets={() => {
+          clearExternalAssetCache();
+          setReloadNonce((n) => n + 1);
+        }}
         onSetScale={handleSetScale}
         onToggleAutoSkit={() => setAutoSkit((v) => !v)}
         onToggleAlwaysOnTop={handleToggleAlwaysOnTop}

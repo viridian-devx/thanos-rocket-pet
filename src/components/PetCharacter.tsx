@@ -15,6 +15,10 @@ import {
  */
 const externalAssetCache = new Map<string, string | null>();
 
+export function clearExternalAssetCache() {
+  externalAssetCache.clear();
+}
+
 async function tryLoadExternalAsset(path: string): Promise<string | null> {
   const fileName = getAssetFileName(path);
   if (externalAssetCache.has(fileName)) {
@@ -143,8 +147,8 @@ export const PetCharacter: React.FC<PetCharacterProps> = ({
   const idleHint = getAssetDisplayPath(idleSrc);
   const accentBorder =
     character === "thanos"
-      ? "border-purple-400/80 bg-purple-950/55 text-purple-100"
-      : "border-amber-400/80 bg-amber-950/55 text-amber-100";
+      ? "border-purple-400/80 bg-purple-950/60 text-purple-100"
+      : "border-amber-400/80 bg-amber-950/60 text-amber-100";
 
   return (
     <div

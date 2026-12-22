@@ -36,7 +36,7 @@ const EVENT_FILL_ENERGY: &str = "pet://fill-energy";
 const EVENT_CLICK_THROUGH_CHANGED: &str = "pet://click-through-changed";
 
 const BASE_WIN_W: f64 = 520.0;
-const BASE_WIN_H: f64 = 400.0;
+const BASE_WIN_H: f64 = 430.0;
 
 pub struct AppState {
     click_through: Mutex<bool>,
@@ -65,7 +65,7 @@ fn position_bottom_right(window: &WebviewWindow) -> tauri::Result<()> {
         });
 
         let margin_right = (14.0 * scale) as i32;
-        let margin_bottom = (50.0 * scale) as i32;
+        let margin_bottom = (62.0 * scale) as i32;
 
         let x = screen_pos.x + screen_size.width as i32 - win_size.width as i32 - margin_right;
         let y = screen_pos.y + screen_size.height as i32 - win_size.height as i32 - margin_bottom;
