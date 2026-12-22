@@ -1,0 +1,18 @@
+[package]
+name = "thanos-rocket-pet"
+version = "1.0.0"
+description = "灭霸 (Thanos) & 小浣熊 (Rocket Raccoon) 双人搭档桌宠"
+authors = ["ThanosRocketPet"]
+edition = "2021"
+
+[lib]
+name = "thanos_rocket_pet_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

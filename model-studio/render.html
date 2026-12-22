@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: transparent;
+        overflow: hidden;
+      }
+      canvas {
+        display: block;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./node_modules/three/build/three.module.js",
+          "three/addons/": "./node_modules/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <script type="module">
+      import * as THREE from "three";
+      import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+      import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
+      import { buildThanosModel } from "./models/thanosModel.js";
+      import { buildRocketModel } from "./models/rocketModel.js";
+
+      const SIZE = 512;
+      const renderer = new THREE.WebGLRenderer({
+        alpha: true,
+        antialias: true,
+        preserveDrawingBuffer: true,
+      });
+      renderer.setPixelRatio(2); // 1024x1024 supersampled!
+      renderer.setSize(SIZE, SIZE);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 0.96;
+      renderer.setClearColor(0x000000, 0);
+      document.body.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+
+      // Studio environment reflections for gold armor & Infinity Stones
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      scene.environment = envTex;
+
+      // 3-point + rim studio lighting
+      const hemi = new THREE.HemisphereLight(0xf6f4ff, 0x3b3545, 0.95);
+      scene.add(hemi);
+
+      const key = new THREE.DirectionalLight(0xfff5e0, 2.0);
+      key.position.set(3.5, 5.2, 4.5);
+      scene.add(key);
+
+      const fill = new THREE.DirectionalLight(0xa5b4fc, 0.85);
+      fill.position.set(-4.2, 2.6, 2.8);
+      scene.add(fill);
+
+      const rim = new THREE.DirectionalLight(0xfde68a, 1.25);
+      rim.position.set(0.5, 3.8, -4.5);
+      scene.add(rim);
+
+      const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
+
+      let current = null;
+
+      window.__STUDIO__ = {
+        renderSprite(character, pose, yawRad = 0, bgHex = null) {
+          if (current) {
+            scene.remove(current.root);
+          }
+          current = character === "thanos" ? buildThanosModel() : buildRocketModel();
+          current.applyPose(pose);
+          current.root.rotation.y = yawRad;
+          scene.add(current.root);
+
+          // Fit camera cleanly for Thanos's taller heroic Endgame silhouette & Rocket's compact frame
+          if (character === "thanos") {
+            camera.fov = 34;
+            camera.position.set(0, 1.85, 6.75);
+            camera.lookAt(0, 1.56, 0);
+          } else {
+            camera.fov = 31;
+            camera.position.set(0, 0.98, 4.75);
+            camera.lookAt(0, 0.86, 0);
+          }
+          camera.updateProjectionMatrix();
+
+          if (bgHex) {
+            renderer.setClearColor(new THREE.Color(bgHex), 1);
+          } else {
+            renderer.setClearColor(0x000000, 0);
+          }
+          renderer.render(scene, camera);
+          return renderer.domElement.toDataURL("image/png");
+        },
+
+        async renderTurnaroundSheet(character, title) {
+          const views = [
+            { label: "正面 Front", yaw: 0 },
+            { label: "3/4 视角", yaw: character === "thanos" ? 0.55 : -0.55 },
+            { label: "侧面 Side", yaw: Math.PI / 2 },
+            { label: "背面 Back", yaw: Math.PI },
+          ];
+          const cell = 420;
+          const header = 56;
+          const sheet = document.createElement("canvas");
+          sheet.width = cell * 4;
+          sheet.height = cell + header + 34;
+          const ctx = sheet.getContext("2d");
+
+          // Clean dark studio blueprint backdrop
+          const grad = ctx.createLinearGradient(0, 0, 0, sheet.height);
+          grad.addColorStop(0, "#1e1b2e");
+          grad.addColorStop(1, "#111827");
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, sheet.width, sheet.height);
+
+          ctx.fillStyle = "#f8fafc";
+          ctx.font = "bold 24px 'Microsoft YaHei UI', sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(title, sheet.width / 2, 36);
+
+          for (let i = 0; i < views.length; i++) {
+            const dataUrl = window.__STUDIO__.renderSprite(
+              character,
+              "idle",
+              views[i].yaw,
+              null,
+            );
+            const img = new Image();
+            await new Promise((res) => {
+              img.onload = res;
+              img.src = dataUrl;
+            });
+
+            // Panel card
+            const px = i * cell + 14;
+            const py = header;
+            const pw = cell - 28;
+            const ph = cell - 10;
+            ctx.fillStyle = "rgba(255,255,255,0.04)";
+            ctx.strokeStyle = "rgba(255,255,255,0.12)";
+            ctx.lineWidth = 2;
+            ctx.fillRect(px, py, pw, ph);
+            ctx.strokeRect(px, py, pw, ph);
+
+            ctx.drawImage(img, px + 8, py + 8, pw - 16, ph - 16);
+
+            ctx.fillStyle = "#cbd5e1";
+            ctx.font = "bold 16px 'Microsoft YaHei UI', sans-serif";
+            ctx.fillText(views[i].label, i * cell + cell / 2, sheet.height - 12);
+          }
+
+          return sheet.toDataURL("image/png");
+        },
+
+        async exportGLB(character) {
+          if (current) scene.remove(current.root);
+          const built = character === "thanos" ? buildThanosModel() : buildRocketModel();
+          built.applyPose("idle");
+          scene.add(built.root);
+          current = built;
+
+          const exporter = new GLTFExporter();
+          const glbBuffer = await new Promise((resolve, reject) => {
+            exporter.parse(
+              built.root,
+              (result) => resolve(result),
+              (err) => reject(err),
+              { binary: true },
+            );
+          });
+          const bytes = new Uint8Array(glbBuffer);
+          let bin = "";
+          for (let i = 0; i < bytes.length; i += 0x8000) {
+            bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+          }
+          return btoa(bin);
+        },
+      };
+
+      window.__STUDIO_READY__ = true;
+    </script>
+  </body>
+</html>

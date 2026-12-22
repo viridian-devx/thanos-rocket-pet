@@ -1,0 +1,421 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent !important;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: "Microsoft YaHei UI", "PingFang SC", system-ui, -apple-system, sans-serif;
+}
+
+img,
+video {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* ====== 待机呼吸关键帧 ====== */
+@keyframes breatheSlow {
+  0%,
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+  50% {
+    transform: translateY(-3px) scaleY(1.018);
+  }
+}
+
+@keyframes breatheBouncy {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.02, 1.03);
+  }
+}
+
+.animate-breathe-slow {
+  animation: breatheSlow 3.6s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-breathe-bouncy {
+  animation: breatheBouncy 2.4s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+/* ====== 拖拽反馈 ====== */
+@keyframes thanosCalmDrag {
+  0%,
+  100% {
+    transform: rotate(-1.2deg) translateY(-2px);
+  }
+  50% {
+    transform: rotate(1.2deg) translateY(-4px);
+  }
+}
+
+@keyframes rocketShake {
+  0%,
+  100% {
+    transform: translate(0, -3px) rotate(0deg);
+  }
+  20% {
+    transform: translate(-3px, -5px) rotate(-6deg);
+  }
+  40% {
+    transform: translate(3px, -2px) rotate(6deg);
+  }
+  60% {
+    transform: translate(-2px, -4px) rotate(-5deg);
+  }
+  80% {
+    transform: translate(2px, -6px) rotate(5deg);
+  }
+}
+
+.animate-thanos-calm-drag {
+  animation: thanosCalmDrag 0.9s ease-in-out infinite;
+  transform-origin: center top;
+}
+
+.animate-rocket-shake {
+  animation: rocketShake 0.24s linear infinite;
+  transform-origin: center top;
+}
+
+/* ====== 灭霸响指蓄力、闪白、小浣熊化灰与弹回 ====== */
+@keyframes thanosCharge {
+  0% {
+    transform: scale(1);
+    filter: brightness(1) drop-shadow(0 0 0 rgba(192, 132, 252, 0));
+  }
+  100% {
+    transform: scale(1.05) translateY(-3px);
+    filter: brightness(1.18) drop-shadow(0 0 18px rgba(250, 204, 21, 0.95));
+  }
+}
+
+@keyframes gauntletAura {
+  0% {
+    opacity: 0.2;
+    transform: scale(0.8);
+    background: radial-gradient(circle, rgba(250, 204, 21, 0.55) 0%, rgba(168, 85, 247, 0.45) 45%, transparent 72%);
+  }
+  100% {
+    opacity: 0.95;
+    transform: scale(1.15);
+    background: radial-gradient(circle, rgba(254, 240, 138, 0.85) 0%, rgba(192, 132, 252, 0.65) 48%, transparent 76%);
+  }
+}
+
+@keyframes snapFlash {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes rocketDust {
+  0% {
+    opacity: 1;
+    filter: blur(0px) grayscale(0%) brightness(1);
+    transform: translateY(0) scale(1);
+  }
+  35% {
+    opacity: 0.72;
+    filter: blur(1.5px) grayscale(75%) brightness(1.08);
+    transform: translateY(-10px) translateX(6px) scale(0.98) rotate(3deg);
+  }
+  100% {
+    opacity: 0.05;
+    filter: blur(7px) grayscale(100%) brightness(0.75);
+    transform: translateY(-34px) translateX(18px) scale(0.88) rotate(8deg);
+  }
+}
+
+@keyframes rocketPopBack {
+  0% {
+    opacity: 0;
+    transform: scale(0.55) translateY(18px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.1, 0.92) translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes ashFloat {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(1);
+  }
+  20% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(0.2);
+  }
+}
+
+.animate-thanos-charge {
+  animation: thanosCharge 0.5s ease-out forwards;
+  transform-origin: bottom center;
+}
+
+.animate-gauntlet-aura {
+  animation: gauntletAura 0.5s ease-out forwards;
+}
+
+.animate-snap-flash {
+  animation: snapFlash 0.2s ease-out forwards;
+}
+
+.animate-rocket-dust {
+  animation: rocketDust 1.5s ease-in forwards;
+  transform-origin: bottom center;
+}
+
+.animate-rocket-pop-back {
+  animation: rocketPopBack 0.42s cubic-bezier(0.2, 0.9, 0.25, 1.2) forwards;
+  transform-origin: bottom center;
+}
+
+.animate-ash-float {
+  animation: ashFloat 1.35s ease-out forwards;
+}
+
+/* ====== 偷手套 & 火花 ====== */
+@keyframes rocketSneak {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(4deg);
+  }
+}
+
+@keyframes thanosShock {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px) rotate(-1.5deg);
+  }
+  40% {
+    transform: translateX(5px) rotate(1.5deg);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes sparkBurst {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(var(--rot)) scale(0.3);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(calc(var(--tx) * 0.5), calc(var(--ty) * 0.5)) rotate(var(--rot)) scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.4);
+  }
+}
+
+.animate-rocket-sneak {
+  animation: rocketSneak 0.34s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-thanos-shock {
+  animation: thanosShock 0.32s ease-in-out 2;
+  transform-origin: bottom center;
+}
+
+.animate-spark-burst {
+  animation: sparkBurst 0.55s ease-out forwards;
+}
+
+/* ====== “灭建国”梗 & 单击小浣熊 ====== */
+@keyframes rocketHop {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  25% {
+    transform: translateY(-10px) scale(1.04, 0.96);
+  }
+  50% {
+    transform: translateY(0) scale(0.96, 1.04);
+  }
+  75% {
+    transform: translateY(-6px) scale(1.02, 0.98);
+  }
+}
+
+@keyframes thanosDarken {
+  0%,
+  100% {
+    filter: brightness(0.76) contrast(1.18) drop-shadow(0 0 12px rgba(88, 28, 135, 0.85));
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-2px);
+  }
+  50% {
+    transform: translateX(2px);
+  }
+  75% {
+    transform: translateX(-1px);
+  }
+}
+
+@keyframes rocketSquish {
+  0% {
+    transform: scale(1, 1);
+  }
+  28% {
+    transform: scale(1.16, 0.84) translateY(3px);
+  }
+  58% {
+    transform: scale(0.92, 1.1) translateY(-8px);
+  }
+  82% {
+    transform: scale(1.04, 0.96) translateY(0);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+.animate-rocket-hop {
+  animation: rocketHop 0.7s ease-in-out 2;
+  transform-origin: bottom center;
+}
+
+.animate-thanos-darken {
+  animation: thanosDarken 0.48s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-rocket-squish {
+  animation: rocketSquish 0.42s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+  transform-origin: bottom center;
+}
+
+/* ====== 气泡弹入 ====== */
+@keyframes bubblePop {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.8);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-bubble-pop {
+  animation: bubblePop 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards;
+}
+
+/* ====== 新增：双刃大刀挥斩 / 等离子炮后坐力 / 强化响指震屏 ====== */
+@keyframes thanosSlash {
+  0% {
+    transform: rotate(-4deg) translateX(-4px) scale(1);
+    filter: brightness(1);
+  }
+  32% {
+    transform: rotate(7deg) translateX(12px) scale(1.06);
+    filter: brightness(1.22) drop-shadow(0 0 18px rgba(250, 204, 21, 0.95));
+  }
+  65% {
+    transform: rotate(-2deg) translateX(4px) scale(1.02);
+  }
+  100% {
+    transform: rotate(0deg) translateX(0) scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes rocketRecoil {
+  0% {
+    transform: translateX(0) rotate(0deg);
+  }
+  20% {
+    transform: translateX(10px) rotate(6deg) scale(1.06, 0.95);
+  }
+  50% {
+    transform: translateX(-2px) rotate(-2deg) scale(0.98, 1.03);
+  }
+  100% {
+    transform: translateX(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes screenShake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  15% {
+    transform: translate(-5px, 3px);
+  }
+  30% {
+    transform: translate(5px, -4px);
+  }
+  45% {
+    transform: translate(-4px, -2px);
+  }
+  60% {
+    transform: translate(4px, 3px);
+  }
+  75% {
+    transform: translate(-2px, -1px);
+  }
+}
+
+.animate-thanos-slash {
+  animation: thanosSlash 0.58s cubic-bezier(0.22, 0.9, 0.3, 1.15) 2;
+  transform-origin: bottom center;
+}
+
+.animate-rocket-recoil {
+  animation: rocketRecoil 0.36s ease-out 2;
+  transform-origin: bottom center;
+}
+
+.animate-screen-shake {
+  animation: screenShake 0.36s ease-in-out;
+}

@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+model-studio/node_modules/
+
+# Build outputs
+dist/
+src-tauri/target/
+
+# Scratch / temporary candidate downloads
+model-studio/candidates/
+
+# Logs & OS junk
+*.log
+.DS_Store
+Thumbs.db
+*.tmp
+
+__pycache__/
+*.pyc
